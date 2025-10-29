@@ -1,0 +1,31 @@
+# Project: Encrypt
+# Makefile created by Dev-C++ 5.11
+
+CPP      = g++.exe -D__DEBUG__
+CC       = gcc.exe -D__DEBUG__
+WINDRES  = windres.exe
+OBJ      = Encr_fil.o vars.o
+LINKOBJ  = Encr_fil.o vars.o
+LIBS     = -L"E:/DevCPP/Dev-Cpp/MinGW64/lib" -L"E:/DevCPP/Dev-Cpp/MinGW64/x86_64-w64-mingw32/lib" -static-libgcc -g3
+INCS     = -I"E:/DevCPP/Dev-Cpp/MinGW64/include" -I"E:/DevCPP/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"E:/DevCPP/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include"
+CXXINCS  = -I"E:/DevCPP/Dev-Cpp/MinGW64/include" -I"E:/DevCPP/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"E:/DevCPP/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include" -I"E:/DevCPP/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include/c++"
+BIN      = Encrypt.exe
+CXXFLAGS = $(CXXINCS) -g3
+CFLAGS   = $(INCS) -g3
+RM       = rm.exe -f
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${RM} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CC) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+Encr_fil.o: Encr_fil.c
+	$(CC) -c Encr_fil.c -o Encr_fil.o $(CFLAGS)
+
+vars.o: vars.c
+	$(CC) -c vars.c -o vars.o $(CFLAGS)
